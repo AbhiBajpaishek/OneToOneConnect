@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document } from "mongoose";
 
 export interface Message {
   from: string;
@@ -17,7 +17,7 @@ const MessageSchema = new Schema<Message>(
     text: String,
     timestamp: Number,
   },
-  { _id: false }
+  { _id: false },
 );
 
 const ChatSchema = new Schema<ChatType>({
@@ -25,4 +25,4 @@ const ChatSchema = new Schema<ChatType>({
   messages: [MessageSchema],
 });
 
-export const Chat = mongoose.model<ChatType>('Chat', ChatSchema);
+export const Chat = mongoose.model<ChatType>("Chat", ChatSchema);

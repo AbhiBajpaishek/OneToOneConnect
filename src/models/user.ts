@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document } from "mongoose";
 
 export interface Profile {
   name?: string;
@@ -17,15 +17,18 @@ export interface UserType extends Document {
   profile?: Profile;
 }
 
-const ProfileSchema = new Schema<Profile>({
-  name: String,
-  gender: String,
-  age: Number,
-  location: String,
-  interests: [String],
-  ambitions: String,
-  photos: [String],
-}, { _id: false });
+const ProfileSchema = new Schema<Profile>(
+  {
+    name: String,
+    gender: String,
+    age: Number,
+    location: String,
+    interests: [String],
+    ambitions: String,
+    photos: [String],
+  },
+  { _id: false },
+);
 
 const UserSchema = new Schema<UserType>({
   email: { type: String, required: true, unique: true },
@@ -34,4 +37,17 @@ const UserSchema = new Schema<UserType>({
   profile: ProfileSchema,
 });
 
-export const User = mongoose.model<UserType>('User', UserSchema);
+interface UserModel extends mongoose.Model<UserType> {
+  findByEmail(email: string): Promise<UserType | null>;
+  createUser(data: Partial<UserType>): Promise<UserType>;
+}
+
+UserSchema.statics.findByEmail = function (email: string) {
+  return this.findOne({ email });
+};
+
+UserSchema.statics.createUser = function (data: Partial<UserType>) {
+  return this.create(data);
+};
+
+export const User = mongoose.model<UserType, UserModel>("User", UserSchema);

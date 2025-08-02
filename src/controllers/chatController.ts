@@ -1,6 +1,6 @@
-import { Request, Response } from 'express';
-import { ChatModel } from '../models/chat';
-import { logger } from '../middleware/logger';
+import { Request, Response } from "express";
+import { ChatModel } from "../models/chat";
+import { logger } from "../middleware/logger";
 
 export async function createChat(req: Request, res: Response) {
   try {
@@ -10,7 +10,7 @@ export async function createChat(req: Request, res: Response) {
     res.json({ chat });
   } catch (err) {
     logger.error(err);
-    res.status(500).json({ error: 'Internal server error.' });
+    res.status(500).json({ error: "Internal server error." });
   }
 }
 
@@ -19,10 +19,10 @@ export async function sendMessage(req: Request, res: Response) {
     const { chatId, from, text } = req.body;
     await ChatModel.addMessage(chatId, from, text);
     logger.info(`Message sent in chat ${chatId} from ${from}`);
-    res.json({ message: 'Message sent.' });
+    res.json({ message: "Message sent." });
   } catch (err) {
     logger.error(err);
-    res.status(500).json({ error: 'Internal server error.' });
+    res.status(500).json({ error: "Internal server error." });
   }
 }
 
@@ -33,6 +33,6 @@ export async function getMessages(req: Request, res: Response) {
     res.json({ messages });
   } catch (err) {
     logger.error(err);
-    res.status(500).json({ error: 'Internal server error.' });
+    res.status(500).json({ error: "Internal server error." });
   }
 }

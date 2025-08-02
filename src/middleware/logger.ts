@@ -1,18 +1,17 @@
-import winston from 'winston';
+import winston from "winston";
 
 export const logger = winston.createLogger({
-  level: 'info',
+  level: "info",
   format: winston.format.combine(
     winston.format.timestamp(),
-    winston.format.json()
+    winston.format.json(),
   ),
-  transports: [
-    new winston.transports.Console()
-  ]
+  transports: [new winston.transports.Console()],
 });
 
-logger.stream = {
+// Add stream property for morgan compatibility
+export const loggerStream = {
   write: (message: string) => {
     logger.info(message.trim());
-  }
+  },
 };
