@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Backend (dev)",
+      "type": "shell",
+      "command": "npx nodemon src/index.ts",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Backend",
+      "type": "shell",
+      "command": "npx tsc",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
