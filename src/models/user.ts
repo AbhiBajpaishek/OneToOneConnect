@@ -40,14 +40,27 @@ const UserSchema = new Schema<UserType>({
 interface UserModel extends mongoose.Model<UserType> {
   findByEmail(email: string): Promise<UserType | null>;
   createUser(data: Partial<UserType>): Promise<UserType>;
+  updateProfile(userId: string, profileData: Partial<Profile>): Promise<UserType | null>;
 }
 
 UserSchema.statics.findByEmail = function (email: string) {
   return this.findOne({ email });
 };
 
+
 UserSchema.statics.createUser = function (data: Partial<UserType>) {
   return this.create(data);
+};
+
+UserSchema.statics.updateProfile = async function (
+  userId: string,
+  profileData: Partial<Profile>
+) {
+  return this.findByIdAndUpdate(
+    userId,
+    { $set: { profile: profileData } },
+    { new: true }
+  );
 };
 
 export const User = mongoose.model<UserType, UserModel>("User", UserSchema);
